@@ -1,0 +1,7 @@
+Name: Verified Boot Reference
+Upstream git: https://chromium.googlesource.com/chromiumos/platform/vboot_reference/
+Description:
+
+This directory contains a reference implementation for Chrome OS
+verified boot in firmware.
+
