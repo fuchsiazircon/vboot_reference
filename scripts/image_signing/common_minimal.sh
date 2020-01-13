@@ -5,7 +5,7 @@
 # found in the LICENSE file.
 #
 # Note: This file must be written in dash compatible way as scripts that use
-# this may run in the Chrome OS client enviornment.
+# this may run in the Chrome OS client environment.
 
 # Determine script directory
 SCRIPT_DIR=$(dirname $0)
