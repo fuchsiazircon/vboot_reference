@@ -141,6 +141,15 @@ uint32_t RollbackKernelLock(int recovery_mode);
  */
 uint32_t RollbackFwmpRead(struct RollbackSpaceFwmp *fwmp);
 
+/**
+ * Disable rollback APIs.
+ *
+ * After calling this, all Rollback*() functions will return success but will
+ * be a no-op. The purpose of this is to run depthcharge as an altfw image,
+ * which runs after RollbackKernelLock() has already been called.
+ */
+void RollbackDisable(void);
+
 /****************************************************************************/
 
 /*
