@@ -313,6 +313,12 @@ typedef struct VbSelectAndLoadKernelParams {
  */
 #define VB_SALK_INFLAGS_VENDOR_DATA_SETTABLE (1 << 1)
 
+/* Flag to indicate that we are running from altfw and cannot use the
+ * kernel anti-rollback APIs. All anti-rollback versions will be reported
+ * as 0 and updates will be a no-op.
+ */
+#define VB_SALK_INFLAGS_ALTFW_NO_ROLLBACKS (1 << 2)
+
 /**
  * Select and loads the kernel.
  *

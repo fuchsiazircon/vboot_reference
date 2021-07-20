@@ -327,6 +327,21 @@ static VbError_t vb2_kernel_setup(VbCommonParams *cparams,
 	sd->gbb_size = cparams->gbb_size;
 	sd->gbb_flags = sd->gbb->flags;
 
+	/* Disable rollback TPM calls if necessary. */
+	if (kparams->inflags & VB_SALK_INFLAGS_ALTFW_NO_ROLLBACKS) {
+		/* Double-check that we're in developer mode. There shouldn't be any
+		   way to run the custom Fuchsia firmware outside of developer mode,
+		   but add this just to be safe. If we ever upstream Fuchsia support
+		   into the real depthcharge build, disabling rollbacks won't be
+		   necessary as we won't need altfw anymore. */
+		if (ctx.flags & VB2_CONTEXT_DEVELOPER_MODE) {
+			RollbackDisable();
+		} else {
+			VB2_DEBUG("Must be in dev mode to disable rollbacks\n");
+			return VBERROR_DEV_FIRMWARE_SWITCH_MISMATCH;
+		}
+	}
+
 	/* Read kernel version from the TPM.  Ignore errors in recovery mode. */
 	if (RollbackKernelRead(&shared->kernel_version_tpm)) {
 		VB2_DEBUG("Unable to get kernel versions from TPM\n");

@@ -242,6 +242,8 @@ uint32_t WriteSpaceKernel(RollbackSpaceKernel *rsk)
 #ifdef DISABLE_ROLLBACK_TPM
 /* Dummy implementations which don't support TPM rollback protection */
 
+void RollbackDisable(void) { /* Already disabled here. */ }
+
 uint32_t RollbackKernelRead(uint32_t* version)
 {
 	*version = 0;
@@ -266,8 +268,22 @@ uint32_t RollbackFwmpRead(struct RollbackSpaceFwmp *fwmp)
 
 #else
 
+static int disable_rollback_apis = 0;
+
+void RollbackDisable(void) { disable_rollback_apis = 1; }
+
+#define RETURN_IF_ROLLBACK_DISABLED()                                          \
+	do {                                                                   \
+		if (disable_rollback_apis) {                                   \
+			VB2_DEBUG("Rollback APIs have been disabled\n");       \
+			return TPM_SUCCESS;                                    \
+		}                                                              \
+	} while (0)
+
 uint32_t RollbackKernelRead(uint32_t* version)
 {
+	RETURN_IF_ROLLBACK_DISABLED();
+
 	RollbackSpaceKernel rsk;
 
 	/*
@@ -301,6 +317,8 @@ uint32_t RollbackKernelRead(uint32_t* version)
 
 uint32_t RollbackKernelWrite(uint32_t version)
 {
+	RETURN_IF_ROLLBACK_DISABLED();
+
 	RollbackSpaceKernel rsk;
 	uint32_t old_version;
 	RETURN_ON_FAILURE(ReadSpaceKernel(&rsk));
@@ -313,6 +331,8 @@ uint32_t RollbackKernelWrite(uint32_t version)
 
 uint32_t RollbackKernelLock(int recovery_mode)
 {
+	RETURN_IF_ROLLBACK_DISABLED();
+
 	static int kernel_locked = 0;
 	uint32_t r;
 
@@ -327,6 +347,8 @@ uint32_t RollbackKernelLock(int recovery_mode)
 
 uint32_t RollbackFwmpRead(struct RollbackSpaceFwmp *fwmp)
 {
+	RETURN_IF_ROLLBACK_DISABLED();
+
 	union {
 		/*
 		 * Use a union for buf and bf, rather than making bf a pointer
