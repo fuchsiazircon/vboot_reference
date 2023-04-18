@@ -37,6 +37,7 @@ sdk_source_set("headers") {
 sdk_source_set("gpt_misc") {
   sdk_name = "vboot_firmware_lib_gpt_misc"
   category = "experimental"
+  include_base = "cgptlib/include"
   sources = [
     "cgptlib/cgptlib.c",
     "cgptlib/cgptlib_internal.c",
