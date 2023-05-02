@@ -33,6 +33,13 @@ sdk_source_set("headers") {
     #"include/gbb_header.h",
     #"include/vboot_struct.h",
   ]
+  if (is_kernel) {
+    public_deps = [
+      "//zircon/kernel/lib/ktl",
+      "//zircon/kernel/lib/libc",
+    ]
+  }
+
   public = sources
   public_configs = [ ":includes" ]
 }
