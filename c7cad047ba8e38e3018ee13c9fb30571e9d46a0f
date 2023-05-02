@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9dff45_98f40cfd",
+        "filename": "firmware/2lib/include/2common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2023-05-02T21:04:21Z",
+      "side": 1,
+      "message": "Which issue does it fix? Can we try without it?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "c7cad047ba8e38e3018ee13c9fb30571e9d46a0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3103f8a7_5c9037ea",
+        "filename": "firmware/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2023-05-02T21:04:21Z",
+      "side": 1,
+      "message": "I think we might be able to do without this one.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "c7cad047ba8e38e3018ee13c9fb30571e9d46a0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23aa89e6_e0c4c8d6",
+        "filename": "firmware/lib/gpt_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2023-05-02T21:04:21Z",
+      "side": 1,
+      "message": "Since we added malloc/free below anyway, I guess we can remove this one.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 19
+      },
+      "revId": "c7cad047ba8e38e3018ee13c9fb30571e9d46a0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
