@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d03dffc_e3cba2a3",
+        "filename": "firmware/2lib/include/2common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 47388
+      },
+      "writtenOn": "2023-05-02T22:02:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27ba87d7_46203c6b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "c7cad047ba8e38e3018ee13c9fb30571e9d46a0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3103f8a7_5c9037ea",
