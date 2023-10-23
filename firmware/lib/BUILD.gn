@@ -54,6 +54,8 @@ sdk_source_set("gpt_misc") {
   ]
 
   cflags_c = [
+    "-Wno-unknown-warning-option",
+    "-Wno-bitfield-conversion",
     "-Wno-implicit-int-conversion",
     "-Wno-sign-compare",
     "-Wno-implicit-fallthrough",
