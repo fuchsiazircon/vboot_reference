@@ -54,6 +54,9 @@ sdk_source_set("gpt_misc") {
   ]
 
   cflags_c = [
+    # TODO(fxbug.dev/135166): Remove -Wno-unknown-warning-option after next Clang roll.
+    "-Wno-unknown-warning-option",
+    "-Wno-bitfield-conversion",
     "-Wno-implicit-int-conversion",
     "-Wno-sign-compare",
     "-Wno-implicit-fallthrough",
