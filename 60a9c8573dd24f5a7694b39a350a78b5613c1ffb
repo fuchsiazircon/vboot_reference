@@ -16,6 +16,24 @@
       "message": "Also add the TODO comments here?",
       "revId": "60a9c8573dd24f5a7694b39a350a78b5613c1ffb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6a7e15_9a6a3fd4",
+        "filename": "firmware/lib/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2023-10-23T23:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ae347c_3917b086",
+      "revId": "60a9c8573dd24f5a7694b39a350a78b5613c1ffb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
