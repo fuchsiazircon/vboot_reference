@@ -12,7 +12,9 @@ config("includes") {
 
 sdk_source_set("headers") {
   sdk_name = "vboot_firmware_headers"
-  category = "experimental"
+
+  # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
+  category = "firmware_sdk"
   sources = [
     "include/bmpblk_header.h",
     "include/gbb_access.h",
@@ -34,9 +36,7 @@ sdk_source_set("headers") {
     #"include/vboot_struct.h",
   ]
   if (is_kernel) {
-    public_deps = [
-      "//zircon/kernel/lib/libc",
-    ]
+    public_deps = [ "//zircon/kernel/lib/libc" ]
   }
 
   public = sources

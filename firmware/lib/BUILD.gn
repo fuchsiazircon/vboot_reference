@@ -16,7 +16,9 @@ config("includes") {
 
 sdk_source_set("headers") {
   sdk_name = "vboot_firmware_lib_headers"
-  category = "experimental"
+
+  # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
+  category = "firmware_sdk"
   sources = [
     "include/bmpblk_font.h",
     "include/ec_sync.h",
@@ -36,7 +38,9 @@ sdk_source_set("headers") {
 
 sdk_source_set("gpt_misc") {
   sdk_name = "vboot_firmware_lib_gpt_misc"
-  category = "experimental"
+
+  # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
+  category = "firmware_sdk"
   include_base = "cgptlib/include"
   sources = [
     "cgptlib/cgptlib.c",

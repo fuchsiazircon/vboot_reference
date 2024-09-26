@@ -12,7 +12,9 @@ config("includes") {
 
 sdk_source_set("headers") {
   sdk_name = "vboot_firmware_2lib_headers"
-  category = "experimental"
+
+  # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
+  category = "firmware_sdk"
   sources = [
     "include/2api.h",
     "include/2common.h",
