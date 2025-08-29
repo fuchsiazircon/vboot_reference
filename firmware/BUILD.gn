@@ -15,7 +15,7 @@ sdk_source_set("headers") {
 
   # TODO(https://fxbug.dev/331991540): Determine an appropriate solution for building firmware SDK.
   category = "firmware_sdk"
-  sources = [
+  public = [
     "include/bmpblk_header.h",
     "include/gbb_access.h",
     "include/gpt.h",
@@ -39,6 +39,5 @@ sdk_source_set("headers") {
     public_deps = [ "//zircon/kernel/lib/libc" ]
   }
 
-  public = sources
   public_configs = [ ":includes" ]
 }
